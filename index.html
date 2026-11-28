@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>99 Days · Quinn & Lleo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@300;400;500&family=JetBrains+Mono&family=Pangolin&display=swap&subset=vietnamese"
+    rel="stylesheet">
+  <style>
+    /* VOICE: loud but tender — a fan-made debut album released in four versions, like a real K-pop album
+   IDEA: sealed album box -> pick a version (Concert / Comeback / Chat) -> collect all 3 to unlock the bonus track
+   PICTURE: album covers as the menu; each version stages the same love story differently
+   COLOUR and TYPE: ink black / paper white, one red; Anton + Be Vietnam Pro + Pangolin handwriting
+   LAYOUT: one phone-first column, fixed bottom nav, hash routes #concert #comeback #chat #bonus */
+    :root {
+      --bg: #0b0b0b;
+      --ink: #f2f2ee;
+      --mt: #8d8d88;
+      --box: #1b1b19;
+      --ln: #2e2e2b;
+      --sub: #d6d6d0;
+      --red: #ff2b2b;
+      --inv: #f2f2ee;
+      --invink: #0b0b0b
+    }
+
+    :root[data-mode=light] {
+      --bg: #f4f3ef;
+      --ink: #0b0b0b;
+      --mt: #6a6a65;
+      --box: #e4e3de;
+      --ln: #cfcec8;
+      --sub: #2a2a28;
+      --red: #e01414;
+      --inv: #0b0b0b;
+      --invink: #f2f2ee
+    }
+
+    @media(prefers-color-scheme:light) {
+      :root:not([data-mode=dark]) {
+        --bg: #f4f3ef;
+        --ink: #0b0b0b;
+        --mt: #6a6a65;
+        --box: #e4e3de;
+        --ln: #cfcec8;
+        --sub: #2a2a28;
+        --red: #e01414;
+        --inv: #0b0b0b;
+        --invink: #f2f2ee
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 "Be Vietnam Pro", system-ui, sans-serif;
+      overflow-x: clip;
+      transition: background .4s, color .4s;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px
+    }
+
+    body.locked {
+      overflow: hidden
+    }
+
+    a {
+      color: inherit
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto
+    }
+
+    .an {
+      font-family: "Anton", Impact, sans-serif;
+      font-weight: 400;
+      letter-spacing: .01em
+    }
+
+    .hd {
+      font-family: "Pangolin", cursive
+    }
+
+    .mo {
+      font-family: "JetBrains Mono", ui-monospace, monospace
+    }
+
+    .mt {
+      font-size: 13px;
+      color: var(--mt)
+    }
+
+    .r {
+      color: var(--red)
+    }
+
+    .pad {
+      padding: 0 22px
+    }
+
+    h2.an {
+      font-size: 34px;
+      line-height: 1;
+      margin: 0
+    }
+
+    .sec {
+      padding-top: 40px
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px
+    }
+
+    .view[hidden] {
+      display: none
+    }
+
+    /* bands */
+    .tape {
+      background: var(--red);
+      color: #0b0b0b;
+      white-space: nowrap;
+      overflow: hidden;
+      font-family: "Anton", sans-serif;
+      font-size: 16px;
+      padding: 6px 0;
+      letter-spacing: .06em
+    }
+
+    .tape span {
+      display: inline-block;
+      animation: mv 22s linear infinite
+    }
+
+    .tape.tilt {
+      transform: rotate(-2deg) scale(1.06);
+      margin: 40px 0 0
+    }
+
+    @keyframes mv {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .stripe {
+      background: repeating-linear-gradient(-45deg, var(--ink) 0 12px, var(--bg) 12px 24px);
+      height: 10px;
+      margin-top: 40px
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px 0
+    }
+
+    .toggle {
+      background: transparent;
+      border: 1px solid var(--ln);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0 14px;
+      height: 40px;
+      font: 500 13px "Be Vietnam Pro", sans-serif;
+      cursor: pointer
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px
+    }
+
+    /* bottom nav */
+    .nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-top: 1px solid var(--ln);
+      padding-bottom: env(safe-area-inset-bottom)
+    }
+
+    .nav .in {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr))
+    }
+
+    .nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      height: 64px;
+      text-decoration: none;
+      font-size: 12px;
+      color: var(--mt)
+    }
+
+    .nav a b {
+      font: 400 17px/1 "Anton", sans-serif;
+      color: var(--ink)
+    }
+
+    .nav a.cur,
+    .nav a.cur b {
+      color: var(--red)
+    }
+
+    .nav a .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: transparent
+    }
+
+    .nav a.done .dot {
+      background: var(--red)
+    }
+
+    /* photos / videos */
+    .ph {
+      position: relative;
+      background: var(--box);
+      border: 1px solid var(--ln);
+      overflow: hidden;
+      margin: 0
+    }
+
+    .ph img,
+    .ph video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .ph.free img {
+      height: auto;
+      max-height: min(78vh, 620px)
+    }
+
+    .ph.free.empty {
+      aspect-ratio: 4/3
+    }
+
+    .ph.isvid {
+      max-height: min(78vh, 620px);
+      cursor: pointer
+    }
+
+    .ph .miss {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      color: var(--mt)
+    }
+
+    .ph .play {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      font: 400 12px "Anton", sans-serif;
+      letter-spacing: .05em;
+      background: var(--red);
+      color: #0b0b0b;
+      padding: 2px 8px
+    }
+
+    .ph .tap {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      font-size: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 2px 8px;
+      opacity: .9
+    }
+
+    .stk {
+      position: absolute;
+      font-family: "Anton", sans-serif;
+      padding: 3px 10px;
+      font-size: 16px;
+      z-index: 2
+    }
+
+    /* carousel: several photos / videos for one date */
+    .car {
+      margin-top: 10px
+    }
+
+    .car-track {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch
+    }
+
+    .car-track::-webkit-scrollbar {
+      display: none
+    }
+
+    .car-track>figure {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      aspect-ratio: 4/5;
+      margin: 0 !important
+    }
+
+    .car .ph img,
+    .car .ph video {
+      height: 100%;
+      max-height: none;
+      object-fit: contain
+    }
+
+    .car-ui {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px
+    }
+
+    .car-ui button {
+      width: 44px;
+      height: 40px;
+      border: 1px solid var(--ln);
+      background: transparent;
+      color: var(--ink);
+      font: 400 20px "Anton", sans-serif;
+      cursor: pointer
+    }
+
+    .car-ui span {
+      font: 400 15px "Anton", sans-serif;
+      letter-spacing: .05em
+    }
+
+    /* zoom */
+    .ph img {
+      cursor: zoom-in
+    }
+
+    .zhint {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      font-size: 12px;
+      background: var(--red);
+      color: #0b0b0b;
+      padding: 2px 8px;
+      z-index: 2;
+      pointer-events: none
+    }
+
+    .shot {
+      background: #fff
+    }
+
+    .tr .ph.shot {
+      margin-left: -54px;
+      width: calc(100% + 54px)
+    }
+
+    .shot img {
+      object-fit: contain;
+      max-height: none !important;
+      image-rendering: auto
+    }
+
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, .94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out
+    }
+
+    .lb[hidden] {
+      display: none
+    }
+
+    .lb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain
+    }
+
+    .lb button {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      background: #f2f2ee;
+      color: #0b0b0b;
+      font: 400 20px "Anton", sans-serif;
+      cursor: pointer
+    }
+
+    .b.wide {
+      max-width: 100%;
+      width: 100%
+    }
+
+    .check {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px
+    }
+
+    .check th,
+    .check td {
+      border-bottom: 1px solid var(--ln);
+      padding: 8px 6px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere
+    }
+
+    .check td:first-child {
+      font: 400 16px "Anton", sans-serif;
+      color: var(--red);
+      width: 44px
+    }
+
+    /* home */
+    .hero {
+      position: relative;
+      padding: 12px 22px 0
+    }
+
+    .big {
+      font-size: clamp(120px, 36vw, 190px);
+      line-height: .85
+    }
+
+    .sub {
+      font-size: clamp(50px, 15vw, 76px);
+      line-height: .95
+    }
+
+    .note {
+      position: absolute;
+      right: 22px;
+      top: 40px;
+      transform: rotate(8deg);
+      font-size: 24px;
+      line-height: 1.15;
+      text-align: center
+    }
+
+    .cover {
+      aspect-ratio: 4/5;
+      margin-top: 20px
+    }
+
+    .cover img {
+      object-position: center 30%
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 18px
+    }
+
+    .stat {
+      border: 1px solid var(--ln);
+      padding: 10px 8px;
+      text-align: center
+    }
+
+    .stat b {
+      display: block;
+      font: 400 30px/1 "Anton", sans-serif
+    }
+
+    .vers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    .ver {
+      position: relative;
+      aspect-ratio: 1;
+      text-decoration: none;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border: 1px solid var(--ln)
+    }
+
+    .ver .vt {
+      font: 400 26px/.95 "Anton", sans-serif
+    }
+
+    .ver .vs {
+      font-size: 12px;
+      line-height: 1.4
+    }
+
+    .ver .ok {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      font: 400 11px "Anton", sans-serif;
+      letter-spacing: .05em;
+      padding: 2px 7px;
+      background: var(--red);
+      color: #0b0b0b;
+      opacity: 0
+    }
+
+    .ver.done .ok {
+      opacity: 1
+    }
+
+    .v-concert {
+      background: #070707;
+      color: #f2f2ee;
+      background-image: radial-gradient(ellipse at 50% 0, #3a3a37 0, #070707 70%)
+    }
+
+    .v-studio {
+      background: #151514;
+      color: #e9e9e4;
+      background-image: repeating-linear-gradient(90deg, transparent 0 9px, #26262a 9px 10px)
+    }
+
+    .v-comeback {
+      background: #f2f2ee;
+      color: #0b0b0b
+    }
+
+    .v-comeback .vt span {
+      color: #e01414
+    }
+
+    .v-chat {
+      background: #e01414;
+      color: #0b0b0b
+    }
+
+    .ver.wide {
+      grid-column: 1/-1;
+      aspect-ratio: 2/1
+    }
+
+    .bonus-tile {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border: 2px dashed var(--ln);
+      text-decoration: none
+    }
+
+    .bonus-tile.open {
+      border: 2px solid var(--red);
+      background: var(--red);
+      color: #0b0b0b
+    }
+
+    .next {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 36px 22px 0;
+      padding: 16px;
+      border: 1px solid var(--ink);
+      text-decoration: none
+    }
+
+    .next b {
+      font: 400 20px "Anton", sans-serif
+    }
+
+    /* concert */
+    .ticket {
+      margin: 20px 22px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 78px;
+      background: var(--inv);
+      color: var(--invink);
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .ticket .stub {
+      border: 0;
+      border-left: 2px dashed var(--invink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      font: 400 17px "Anton", sans-serif;
+      cursor: pointer;
+      background: var(--red);
+      color: #0b0b0b;
+      transition: transform .6s, opacity .6s
+    }
+
+    .ticket.torn .stub {
+      transform: translateX(40px) rotate(14deg);
+      opacity: 0
+    }
+
+    .tgrid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 11px
+    }
+
+    .tgrid b {
+      display: block;
+      font: 400 18px "Anton", sans-serif
+    }
+
+    .stage {
+      height: 130px;
+      margin-top: 16px;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0, var(--ln) 0, transparent 70%)
+    }
+
+    .ls {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--ln);
+      background: var(--box);
+      cursor: pointer;
+      transition: background .3s, box-shadow .3s
+    }
+
+    .ls.on {
+      background: var(--red);
+      box-shadow: 0 0 0 8px rgba(255, 43, 43, .2), 0 0 0 20px rgba(255, 43, 43, .08)
+    }
+
+    .glow .tr .no {
+      text-shadow: 0 0 12px var(--red)
+    }
+
+    .tr {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--ln)
+    }
+
+    .tr .no {
+      font: 400 22px/1.1 "Anton", sans-serif;
+      color: var(--red)
+    }
+
+    .tr .tt {
+      font: 400 22px/1.1 "Anton", sans-serif
+    }
+
+    .tr .ds {
+      color: var(--sub);
+      font-size: 15px;
+      margin-top: 4px
+    }
+
+    .tr .ph {
+      margin-top: 10px
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--red);
+      font-family: "Be Vietnam Pro", sans-serif;
+      font-weight: 500;
+      margin-left: 6px;
+      vertical-align: 3px
+    }
+
+    .vcr {
+      font: 400 11px "Anton", sans-serif;
+      letter-spacing: .05em;
+      background: var(--red);
+      color: #0b0b0b;
+      padding: 1px 6px;
+      margin-left: 6px;
+      vertical-align: 4px
+    }
+
+    /* studio */
+    .studio {
+      font-size: 14px
+    }
+
+    .rec {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--box);
+      border: 1px solid var(--ln);
+      color: var(--ink);
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font: 400 15px "Anton", sans-serif;
+      letter-spacing: .05em
+    }
+
+    .rec i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--mt);
+      display: block
+    }
+
+    .rec.on i {
+      background: var(--red);
+      animation: bl 1s infinite
+    }
+
+    @keyframes bl {
+      50% {
+        opacity: .3
+      }
+    }
+
+    .lanes {
+      position: relative;
+      border-top: 1px solid var(--ln);
+      margin-top: 14px
+    }
+
+    .lane {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      border-bottom: 1px solid var(--ln)
+    }
+
+    .lane .lab {
+      padding: 8px;
+      border-right: 1px solid var(--ln);
+      font-size: 11px;
+      line-height: 1.3;
+      overflow-wrap: anywhere
+    }
+
+    .lane .clip {
+      height: 30px;
+      margin: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow: hidden
+    }
+
+    .lane .clip span {
+      flex: 1;
+      background: currentColor;
+      border-radius: 1px;
+      opacity: .75
+    }
+
+    .head {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--red);
+      left: 86px;
+      display: none
+    }
+
+    .lanes.play .head {
+      display: block;
+      animation: ph 21s linear infinite
+    }
+
+    @keyframes ph {
+      to {
+        left: calc(100% - 4px)
+      }
+    }
+
+    .wr {
+      border-top: 1px solid var(--ln)
+    }
+
+    .wr-row {
+      border-bottom: 1px solid var(--ln);
+      padding: 18px 0
+    }
+
+    .wr-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: end
+    }
+
+    .wr-n {
+      font: 400 clamp(54px, 17vw, 84px)/.9 "Anton", sans-serif
+    }
+
+    .wr-n small {
+      font-size: .38em;
+      margin-left: 4px
+    }
+
+    .wr-l {
+      font-size: 15px;
+      color: var(--sub);
+      margin-top: 6px
+    }
+
+    .meter {
+      height: 8px;
+      background: var(--box);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 10px
+    }
+
+    .meter i {
+      display: block;
+      height: 100%;
+      background: var(--red);
+      width: 0;
+      transition: width 1.2s
+    }
+
+    .proof {
+      background: transparent;
+      border: 1px solid var(--ln);
+      color: var(--ink);
+      height: 40px;
+      padding: 0 12px;
+      font: 500 12px "Be Vietnam Pro", sans-serif;
+      cursor: pointer;
+      white-space: nowrap
+    }
+
+    .proof[aria-expanded=true] {
+      background: var(--red);
+      border-color: var(--red);
+      color: #0b0b0b
+    }
+
+    .proof-box {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .5s
+    }
+
+    .proof-box.open {
+      grid-template-rows: 1fr
+    }
+
+    .proof-box>div {
+      overflow: hidden
+    }
+
+    .proof-box .ph {
+      max-width: 320px;
+      margin: 14px auto 0
+    }
+
+    .proof-box .ph img {
+      max-height: none;
+      object-fit: contain
+    }
+
+    .stamp {
+      display: inline-block;
+      font: 400 13px "Anton", sans-serif;
+      letter-spacing: .06em;
+      color: var(--red);
+      border: 2px solid var(--red);
+      padding: 0 8px;
+      transform: rotate(-4deg);
+      margin-top: 10px
+    }
+
+    /* comeback */
+    .dday {
+      background: var(--inv);
+      color: var(--invink);
+      padding: 22px
+    }
+
+    .dday .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 14px;
+      text-align: center
+    }
+
+    .dday .grid div {
+      border: 1px solid var(--mt);
+      padding: 8px 0;
+      font-size: 11px
+    }
+
+    .dday .grid b {
+      display: block;
+      font: 400 24px "Anton", sans-serif
+    }
+
+    .gal {
+      columns: 2;
+      column-gap: 8px
+    }
+
+    .gal figure {
+      break-inside: avoid;
+      margin: 0 0 8px;
+      position: relative
+    }
+
+    .gal .cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px 8px 6px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .78));
+      color: #fff;
+      font-size: 11px;
+      z-index: 2;
+      pointer-events: none
+    }
+
+    .gal .cap b {
+      display: block;
+      font: 400 15px "Anton", sans-serif;
+      letter-spacing: .02em
+    }
+
+    .gal .tap {
+      display: none
+    }
+
+    .gal .ph .play {
+      top: 8px;
+      right: 8px
+    }
+
+    .card {
+      width: 200px;
+      height: 290px;
+      perspective: 900px;
+      cursor: pointer;
+      margin: 14px auto 0;
+      display: block;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit
+    }
+
+    .inn {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform .8s;
+      transform-style: preserve-3d
+    }
+
+    .card.flip .inn {
+      transform: rotateY(180deg)
+    }
+
+    .card.deal {
+      animation: deal .5s
+    }
+
+    @keyframes deal {
+      40% {
+        transform: translateY(-16px) scale(.92) rotate(-3deg)
+      }
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    .front {
+      border: 2px solid var(--red);
+      background: var(--box)
+    }
+
+    .front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .front .lbl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+      color: #fff;
+      text-align: left
+    }
+
+    .back {
+      transform: rotateY(180deg);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left
+    }
+
+    .pc-q {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 90px;
+      color: var(--red)
+    }
+
+    .card.rare .front {
+      box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--red)
+    }
+
+    .pull {
+      background: var(--red);
+      color: #0b0b0b;
+      border: 0;
+      border-radius: 4px;
+      height: 48px;
+      padding: 0 28px;
+      margin-top: 20px;
+      font: 400 18px "Anton", sans-serif;
+      letter-spacing: .05em;
+      cursor: pointer
+    }
+
+    /* chat */
+    .chat-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--ln)
+    }
+
+    .av {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #0b0b0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 400 20px "Anton", sans-serif;
+      flex: none
+    }
+
+    .live {
+      margin-left: auto;
+      font: 400 12px "Anton", sans-serif;
+      background: var(--red);
+      color: #0b0b0b;
+      padding: 2px 9px;
+      border-radius: 3px
+    }
+
+    .feed {
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .day {
+      text-align: center;
+      font-size: 12px;
+      color: var(--mt);
+      margin-top: 6px
+    }
+
+    .b {
+      max-width: 84%;
+      background: var(--box);
+      border-radius: 18px 18px 18px 4px;
+      padding: 10px 14px;
+      font-size: 15px;
+      line-height: 1.5;
+      align-self: flex-start
+    }
+
+    .b .ph {
+      margin: 4px -8px 6px;
+      border-radius: 12px
+    }
+
+    .b.me {
+      align-self: flex-end;
+      background: var(--inv);
+      color: var(--invink);
+      border-radius: 18px 18px 4px 18px
+    }
+
+    .b .tg {
+      font: 400 12px "Anton", sans-serif;
+      color: var(--red);
+      letter-spacing: .04em;
+      display: block;
+      margin-bottom: 2px
+    }
+
+    .inp {
+      display: flex;
+      gap: 8px;
+      padding: 12px 22px 0
+    }
+
+    .inp input {
+      flex: 1;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--ln);
+      background: var(--box);
+      color: var(--ink);
+      padding: 0 16px;
+      font: 400 16px "Be Vietnam Pro", sans-serif
+    }
+
+    .inp button {
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--red);
+      color: #0b0b0b;
+      font: 400 16px "Anton", sans-serif;
+      cursor: pointer
+    }
+
+    /* bonus */
+    .lockbox {
+      margin: 30px 22px 0;
+      border: 2px dashed var(--ln);
+      padding: 26px 20px;
+      text-align: center
+    }
+
+    .lockbox a {
+      display: block;
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px solid var(--ln);
+      text-decoration: none
+    }
+
+    .encore {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px 22px;
+      transition: background 1.2s
+    }
+
+    .encore.off {
+      background: #000;
+      color: #f2f2ee
+    }
+
+    .encore .msg {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1.4s .6s, transform 1.4s .6s;
+      max-width: 480px
+    }
+
+    .encore.off .msg {
+      opacity: 1;
+      transform: none
+    }
+
+    .encore.off .ebtn {
+      display: none
+    }
+
+    .ebtn {
+      background: transparent;
+      border: 2px solid var(--red);
+      color: var(--red);
+      height: 56px;
+      padding: 0 28px;
+      font: 400 22px "Anton", sans-serif;
+      letter-spacing: .05em;
+      cursor: pointer
+    }
+
+    .letter p {
+      font-size: 19px;
+      line-height: 1.65;
+      margin: 14px 0 0;
+      text-align: left
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid #2e2e2b;
+      margin-top: 26px;
+      padding: 12px 0 0;
+      width: 100%
+    }
+
+    /* opening: sealed album box */
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      padding: 24px;
+      transition: opacity .7s, visibility 0s .7s
+    }
+
+    .intro.gone {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    .ibox {
+      position: relative;
+      width: min(300px, 78vw);
+      aspect-ratio: 1;
+      cursor: pointer;
+      border: 0;
+      background: none;
+      padding: 0;
+      color: inherit
+    }
+
+    .ibase {
+      position: absolute;
+      inset: 0;
+      background: var(--box);
+      border: 1px solid var(--ln);
+      border-radius: 8px
+    }
+
+    .icd {
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, var(--ln) 0 2px, var(--box) 2px 4px);
+      border: 1px solid var(--ln);
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .icd i {
+      width: 34%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--red);
+      color: #0b0b0b;
+      font: 400 24px "Anton", sans-serif;
+      font-style: normal;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .intro.open .icd {
+      animation: spin 2.4s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .ilid {
+      position: absolute;
+      inset: -4px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 8px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      transition: transform .9s cubic-bezier(.6, .1, .2, 1), opacity .9s
+    }
+
+    .intro.open .ilid {
+      transform: translateY(-125%) rotate(-10deg);
+      opacity: 0
+    }
+
+    .iseal {
+      position: absolute;
+      left: 50%;
+      bottom: -16px;
+      transform: translateX(-50%) rotate(-3deg);
+      background: var(--red);
+      color: #0b0b0b;
+      font: 400 16px "Anton", sans-serif;
+      letter-spacing: .05em;
+      padding: 7px 16px;
+      white-space: nowrap;
+      transition: opacity .3s
+    }
+
+    .intro.open .iseal {
+      opacity: 0
+    }
+
+    .gate {
+      width: min(320px, 86vw);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center
+    }
+
+    .gate[hidden],
+    .boxwrap[hidden] {
+      display: none
+    }
+
+    .gate input {
+      height: 50px;
+      border: 1px solid var(--ln);
+      background: var(--box);
+      color: var(--ink);
+      padding: 0 16px;
+      font: 400 18px "Be Vietnam Pro", sans-serif;
+      text-align: center;
+      border-radius: 4px
+    }
+
+    .gate button {
+      height: 50px;
+      border: 0;
+      background: var(--red);
+      color: #0b0b0b;
+      font: 400 20px "Anton", sans-serif;
+      letter-spacing: .05em;
+      cursor: pointer;
+      border-radius: 4px
+    }
+
+    .gate .err {
+      min-height: 20px;
+      font-size: 14px;
+      color: var(--red)
+    }
+
+    .boxwrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+</head>
+
+<body class="locked">
+
+  <div class="intro" id="intro">
+    <form class="gate" id="gate" hidden autocomplete="off">
+      <div class="an" style="font-size:44px;line-height:1">99 DAYS</div>
+      <div class="mt">Album này đã được khóa. Chỉ một người có mật khẩu.</div>
+      <input type="password" id="pw" placeholder="Mật khẩu" aria-label="Mật khẩu" autocomplete="current-password">
+      <button type="submit" id="pwBtn">MỞ KHÓA</button>
+      <div class="err" id="pwErr" aria-live="polite"></div>
+    </form>
+    <div class="boxwrap" id="boxwrap" hidden>
+      <div class="mt">QUINN &amp; LLEO · 1ST ALBUM · 3 VERSIONS</div>
+      <button class="ibox" id="ibox" aria-label="Bóc seal, mở album">
+        <div class="ibase"></div>
+        <div class="icd"><i>99</i></div>
+        <div class="ilid">
+          <div style="font-size:13px;opacity:.7">VOL. 01</div>
+          <div>
+            <div class="an" style="font-size:clamp(56px,18vw,80px);line-height:.9">99 DAYS</div>
+            <div style="font-size:13px;margin-top:8px">Quinn &amp; Lleo · Album đầu tay · Bản giới hạn 1/1</div>
+          </div>
+        </div>
+        <div class="iseal">CHẠM ĐỂ BÓC SEAL</div>
+      </button>
+    </div>
+  </div>
+
+  <div class="tape"><span class="tape-a"></span></div>
+  <div class="wrap">
+    <div class="top">
+      <a href="#home" class="mt" style="text-decoration:none">QUINN &amp; LLEO · 99 DAYS</a>
+      <button class="toggle" id="toggle">Sáng / Tối</button>
+    </div>
+
+    <!-- ================= HOME / MENU ================= -->
+    <section class="view" data-view="home">
+      <header class="hero">
+        <div class="an big">99</div>
+        <div class="an sub">DAYS OF<br><span class="r">LOVE NOISE</span></div>
+        <div class="hd r note">anh STAY<br>bên em!</div>
+        <figure class="ph cover">
+          <img id="coverImg" alt="Quinn và Lleo">
+          <div class="stk" style="background:var(--ink);color:var(--bg);left:-4px;top:16px;transform:rotate(-5deg)">
+            QUINN</div>
+          <div class="stk" style="background:var(--red);color:#0b0b0b;right:-4px;bottom:20px;transform:rotate(4deg)">
+            LLEO</div>
+        </figure>
+        <div class="stats">
+          <div class="stat"><b class="k-known">143</b><span class="mt">ngày quen</span></div>
+          <div class="stat"><b class="k-love r">99</b><span class="mt">ngày thương</span></div>
+          <div class="stat"><b class="k-dates">21</b><span class="mt">buổi hẹn</span></div>
+        </div>
+      </header>
+
+      <div class="stripe"></div>
+
+      <section class="sec pad">
+        <div class="sec-head">
+          <h2 class="an">CHỌN PHIÊN BẢN</h2><span class="mt" id="progress">0 / 3 đã xem</span>
+        </div>
+        <p class="mt" style="margin:0 0 14px">Album có 3 phiên bản, mỗi bản giữ một phần câu chuyện. Sưu tầm đủ 3 bản để
+          mở Bonus Track.</p>
+        <div class="vers">
+          <a href="#concert" class="ver v-concert" data-ver="concert"><span class="ok">ĐÃ XEM</span><span class="vs"
+              style="opacity:.7">VER. 01</span>
+            <div>
+              <div class="vt">CONCERT</div>
+              <div class="vs">21 buổi hẹn trong một đêm diễn</div>
+            </div>
+          </a>
+          <a href="#comeback" class="ver v-comeback" data-ver="comeback"><span class="ok">ĐÃ XEM</span><span class="vs"
+              style="opacity:.7">VER. 02</span>
+            <div>
+              <div class="vt">COME<span>BACK</span></div>
+              <div class="vs">Teaser ảnh và bốc photocard</div>
+            </div>
+          </a>
+          <a href="#chat" class="ver v-chat wide" data-ver="chat"><span class="ok"
+              style="background:#0b0b0b;color:#e01414">ĐÃ XEM</span><span class="vs" style="opacity:.7">VER. 03</span>
+            <div>
+              <div class="vt">CHAT</div>
+              <div class="vs">Tin nhắn từ idol của em · 99 Days Wrapped</div>
+            </div>
+          </a>
+        </div>
+        <a href="#bonus" class="bonus-tile" id="bonusTile">
+          <div>
+            <div class="an" style="font-size:22px">BONUS TRACK</div>
+            <div style="font-size:13px" id="bonusSub">Xem đủ 3 phiên bản để mở khóa</div>
+          </div><span class="an" style="font-size:28px" id="bonusIcon">🔒</span>
+        </a>
+      </section>
+    </section>
+
+    <!-- ================= VER. CONCERT ================= -->
+    <section class="view" data-view="concert" hidden>
+      <div class="ticket" id="ticket">
+        <div style="padding:14px 16px">
+          <div style="font-size:11px">QUINN PRESENTS · VER. 01</div>
+          <div class="an" style="font-size:44px;line-height:.95">99 DAYS<br>TOUR</div>
+          <div class="tgrid">
+            <div>GUEST<b>LLEO</b></div>
+            <div>ZONE<b>VIP</b></div>
+            <div>SEAT<b>001</b></div>
+          </div>
+        </div>
+        <button class="stub" id="stub">XÉ VÉ →</button>
+      </div>
+      <div class="stage">
+        <div class="ls" id="ls" role="button" tabindex="0" aria-label="Bật lightstick"></div>
+      </div>
+      <div class="mt" style="text-align:center;margin-top:6px" id="lsText">Chạm lightstick để bật</div>
+      <section class="sec pad" id="setlistWrap">
+        <div class="sec-head">
+          <h2 class="an">SETLIST</h2><span class="mt">09.07 → 29.11</span>
+        </div>
+        <div id="setlist"></div>
+      </section>
+      <a class="next" href="#comeback">
+        <div>
+          <div class="mt">Tiếp theo</div><b class="next-t">VER. COMEBACK</b>
+        </div><span class="an" style="font-size:24px">→</span>
+      </a>
+    </section>
+
+    <!-- ================= VER. COMEBACK ================= -->
+    <section class="view" data-view="comeback" hidden>
+      <div class="dday" style="margin-top:18px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;opacity:.75"><span>VER. 02</span><span
+            class="r">COMEBACK</span></div>
+        <div class="an" style="font-size:clamp(84px,26vw,120px);line-height:.88;margin-top:10px">D-DAY<br><span
+            class="r">99</span></div>
+        <div style="font-size:14px;opacity:.8;margin-top:8px">Album đầu tay "99 DAYS" · phát hành 29.11</div>
+        <div class="grid">
+          <div><b class="k-love">99</b>ngày</div>
+          <div><b class="k-known">143</b>ngày quen</div>
+          <div><b class="k-dates">21</b>teaser</div>
+          <div><b class="r">#1</b>trong tim</div>
+        </div>
+      </div>
+      <section class="sec pad">
+        <div class="sec-head">
+          <h2 class="an">TEASER</h2><span class="mt">chạm video để bật tiếng</span>
+        </div>
+        <div class="gal" id="gallery"></div>
+      </section>
+      <div class="tape tilt"><span class="tape-b"></span></div>
+      <section class="sec pad" style="text-align:center">
+        <h2 class="an">RANDOM PHOTOCARD</h2>
+        <div class="mt">Trong album có 1 tấm hàng hiếm · Chạm vào thẻ để lật</div>
+        <button class="card" id="card" aria-label="Lật photocard">
+          <div class="inn">
+            <div class="face front" id="pcFront">
+              <div class="pc-q an">?</div>
+            </div>
+            <div class="face back" id="pcBack">
+              <div class="an" style="font-size:22px">BỐC THẺ ĐI EM</div>
+              <div class="hd" style="font-size:17px;line-height:1.45">Bấm nút bên dưới để mở một tấm photocard.</div>
+              <div class="an r" style="font-size:18px;text-align:right">— QUINN</div>
+            </div>
+          </div>
+        </button>
+        <button class="pull" id="pull">BỐC THẺ</button>
+        <div class="mt" id="pcCount" style="margin-top:10px">Chưa bốc lần nào</div>
+      </section>
+      <a class="next" href="#chat">
+        <div>
+          <div class="mt">Tiếp theo</div><b class="next-t">VER. CHAT</b>
+        </div><span class="an" style="font-size:24px">→</span>
+      </a>
+    </section>
+
+    <!-- ================= VER. CHAT ================= -->
+    <section class="view" data-view="chat" hidden>
+      <div class="chat-top">
+        <div class="av">Q</div>
+        <div>
+          <div style="font-weight:500">QUINN <span class="r">✓</span></div>
+          <div class="mt">VER. 03 · Idol của Lleo · fan duy nhất</div>
+        </div>
+        <span class="live">LIVE</span>
+      </div>
+      <div class="stats pad" style="margin-top:14px">
+        <div class="stat"><b class="k-known">143</b><span class="mt">ngày quen</span></div>
+        <div class="stat"><b class="k-love r">99</b><span class="mt">ngày thương</span></div>
+        <div class="stat"><b class="k-dates">21</b><span class="mt">buổi hẹn</span></div>
+      </div>
+      <div class="feed" id="feed"></div>
+      <div class="inp"><input id="chatIn" placeholder="Trả lời idol của em…" aria-label="Tin nhắn trả lời"><button
+          id="chatSend">GỬI</button></div>
+      <div class="mt pad" style="margin-top:8px">Tin nhắn ở đây chỉ hiện trên máy em thôi nhé.</div>
+      <section class="sec pad">
+        <div class="sec-head">
+          <h2 class="an">99 DAYS <span class="r">WRAPPED</span></h2><span class="mt">có bằng chứng hẳn hoi</span>
+        </div>
+        <div class="wr" id="wrapped"></div>
+      </section>
+      <a class="next" href="#bonus">
+        <div>
+          <div class="mt">Tiếp theo</div><b class="next-t">BONUS TRACK</b>
+        </div><span class="an" style="font-size:24px">→</span>
+      </a>
+    </section>
+
+    <!-- ================= BONUS ================= -->
+    <section class="view" data-view="bonus" hidden>
+      <div id="bonusLocked" class="lockbox">
+        <div class="an" style="font-size:40px">🔒</div>
+        <div class="an" style="font-size:30px;margin-top:8px">BONUS TRACK</div>
+        <p class="mt" id="lockText">Em còn thiếu vài phiên bản nữa.</p>
+        <div id="missing"></div>
+      </div>
+      <div id="bonusOpen" hidden>
+        <div class="encore" id="encore">
+          <div class="mt" style="margin-bottom:14px">Đèn sân khấu đã tắt. Khán giả vẫn chưa về…</div>
+          <button class="ebtn" id="ebtn">HÔ "ENCORE!"</button>
+          <div class="msg letter">
+            <div class="an r" style="font-size:56px;line-height:1">ENCORE</div>
+            <div class="an" style="font-size:22px;margin-top:4px">HIDDEN TRACK · TO. LLEO</div>
+            <p class="hd">Lleo à, từ chiếc vòng em tự tay làm hôm đầu tiên, đến ngày em dẫn anh về ra mắt gia đình, anh
+              đã đi cùng em qua 21 buổi hẹn. Có vui, có giận, có dỗi, nhưng anh chưa bao giờ muốn tắt bài này đi.</p>
+            <p class="hd">Ở lại với anh thêm thật nhiều ngày nữa nhé.</p>
+            <div class="an r" style="font-size:32px;text-align:right;margin-top:10px">QUINN</div>
+            <footer class="mt"><span>℗ 2026 Quinn &amp; Lleo</span><span>Made with love, for Lleo</span></footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KIỂM TRA FILE (mở bằng link …#kiem-tra) ================= -->
+    <section class="view pad" data-view="kiem-tra" hidden>
+      <h2 class="an" style="margin-top:24px">KIỂM TRA FILE</h2>
+      <p class="mt">Trang này chỉ để anh kiểm tra, Lleo không thấy nút vào đây. Mỗi dòng là một buổi hẹn và các file
+        trang đã tìm thấy.</p>
+      <p class="an r" id="checkSum">Đang tìm file…</p>
+      <p class="mt" id="checkMode"></p>
+      <table class="check">
+        <thead>
+          <tr>
+            <th>Buổi</th>
+            <th>Ảnh</th>
+            <th>Video</th>
+          </tr>
+        </thead>
+        <tbody id="checkList"></tbody>
+      </table>
+    </section>
+
+    <div class="stripe"></div>
+  </div>
+
+  <div class="lb" id="lb" hidden><img alt=""><button aria-label="Đóng">✕</button></div>
+
+  <nav class="nav" aria-label="Phiên bản">
+    <div class="in">
+      <a href="#home" data-v="home"><b>⌂</b>Menu<span class="dot"></span></a>
+      <a href="#concert" data-v="concert"><b>01</b>Concert<span class="dot"></span></a>
+      <a href="#comeback" data-v="comeback"><b>02</b>Comeback<span class="dot"></span></a>
+      <a href="#chat" data-v="chat"><b>03</b>Chat<span class="dot"></span></a>
+    </div>
+  </nav>
+
+  <script>
+    {
+      /* ====== SỬA NỘI DUNG Ở ĐÂY ======
+         ẢNH VÀ VIDEO TỰ NHẬN THEO TÊN FILE — không cần ghi vào đây.
+           Ảnh  -> images/ :  hen-05.jpg (hoặc hen-05-1.jpg), hen-05-2.jpg, hen-05-3.jpg ...
+           Video -> videos/ :  hen-05.mp4, hen-05-2.mp4 ...
+           Ảnh riêng: anh-chinh.jpg, photocard.jpg, bang-chung-1.jpg, bang-chung-2.jpg
+           Khi đưa lên mạng: dùng encrypt-tool.html để mã hóa images/ + videos/ thành thư mục media/,
+           rồi chỉ đưa index.html + media/ lên. Trang sẽ hỏi mật khẩu.
+           Mở link kèm #kiem-tra ở cuối để xem trang đã tìm thấy những file nào.
+         shot: true = ảnh chụp màn hình tin nhắn -> hiện nền trắng, đủ hình, chạm để phóng to */
+      const START_KNOWN = '2026-07-09', START_LOVE = '2026-08-22';
+
+      const tracks = [
+        { no: '00', t: 'INTRO', d: '09.07 · Tin nhắn đầu tiên của hai đứa.', shot: true },
+        { no: '01', t: 'HANDMADE', d: 'Buổi hẹn đầu tiên. Em tặng anh chiếc vòng em tự tay làm.' },
+        { no: '02', t: 'CONFESSION', d: 'Buổi hẹn mượt như sunsilk của 2 đứa.' },
+        { no: '03', t: 'SPICY', d: 'Hai đứa đi ăn mì cay.' },
+        { no: '04', t: 'FIRST KISS', d: 'Nụ hôn đầu tiên của 2 đứa.' },
+        { no: '05', t: 'OFFICIAL', tag: '22.08', d: 'Ngày mình chính thức yêu nhau, cũng là sinh nhật em.' },
+        { no: '06', t: 'CỦ CHI', d: 'Anh xuống Củ Chi gặp em.' },
+        { no: '07', t: 'DATE 07', d: 'Một chủ nhật bên em.' },
+        { no: '08', t: 'DATE 08', d: 'Một chủ nhật bên em.' },
+        { no: '09', t: 'DATE 09', d: 'Vượt đèn đỏ để yêu em.' },
+        { no: '10', t: 'MY BIRTHDAY', tag: '22.09', d: 'Em tổ chức sinh nhật cho anh.' },
+        { no: '11', t: 'DATE 11', d: 'Một chủ nhật bên em.' },
+        { no: '12', t: 'DATE 12', d: 'Một chủ nhật bên em.' },
+        { no: '13', t: 'ARTIST FAIR', d: 'Saigon Artist Fair. Anh mua tặng em sợi dây chuyền.' },
+        { no: '14', t: '20-10', d: '20-10 mong cho em iu luôn vui vẻ xinh đẹp.' },
+        { no: '15', t: 'DATE 15', d: 'Một chủ nhật bên em.' },
+        { no: '16', t: 'DATE 16', d: 'Một chủ nhật bên em.' },
+        { no: '17', t: 'DATE 17', d: 'Một chủ nhật bên em.' },
+        { no: '18', t: 'DATE 18', d: 'Một chủ nhật bên em.' },
+        { no: '19', t: 'FAMILY', d: 'Hôm nghỉ lễ, em dẫn anh về ra mắt gia đình.' },
+        { no: '20', t: 'SORRY', d: 'Hôm anh làm em buồn. Hôm đó không có tấm ảnh nào, chỉ có một lá thư xin lỗi và một lời hứa: từ giờ anh sẽ không như vậy nữa.' },
+        { no: '21', t: 'STAY', tag: '★ TITLE · 29.11', d: 'Ngày thứ 99. Và còn rất nhiều ngày nữa.' }
+      ];
+
+      /* Wrapped (trong Ver. Chat) — n: con số ('' = chưa có), img: ảnh chụp bằng chứng trong images/ */
+      const wrapped = [
+        { n: '', unit: 'lần', l: 'Em đã nói “iu anh”', img: 'bang-chung-1.jpg' },
+        { n: '', unit: 'lần', l: 'Em đã gọi anh là “anh iu”', img: 'bang-chung-2.jpg' }
+      ];
+
+      /* Ver. Chat — from: 'q' = Quinn (idol), 'l' = Lleo; day: dòng ngày ở trên (không bắt buộc) */
+      const chat = [
+        { day: '09.07', from: 'q', tag: '00 · INTRO', text: 'Tin nhắn đầu tiên của hai đứa, hồi mình còn là đồng nghiệp.', img: 'hen-00.jpg', shot: true },
+        { day: 'Buổi hẹn 01', from: 'q', tag: 'HANDMADE', text: 'Em tặng anh chiếc vòng em tự tay làm. Anh giữ kỹ lắm.' },
+        { day: 'Buổi hẹn 02', from: 'q', tag: 'CONFESSION', text: 'Hôm đó anh nói anh thích em.' },
+        { day: '22.08', from: 'q', tag: 'OFFICIAL', text: 'Hôm nay mình chính thức yêu nhau. Chúc mừng sinh nhật em.' },
+        { from: 'l', text: 'anh iu' },
+        { day: '22.09', from: 'q', tag: 'MY BIRTHDAY', text: 'Cảm ơn em đã tổ chức sinh nhật cho anh.' },
+        { day: 'Buổi hẹn 13', from: 'q', tag: 'ARTIST FAIR', text: 'Sợi dây chuyền đó hợp với em lắm.' },
+        { day: 'Buổi hẹn 19', from: 'q', tag: 'FAMILY', text: 'Cảm ơn em đã dẫn anh về ra mắt gia đình.' },
+        { day: 'Buổi hẹn 20', from: 'q', tag: 'SORRY', text: 'Anh xin lỗi vì đã làm em buồn. Từ giờ anh sẽ không như vậy nữa.' },
+        { day: '29.11 · Hôm nay', from: 'q', tag: '21 · STAY', text: '99 ngày rồi đó. Còn một Bonus Track nữa, em xem đủ 3 phiên bản là mở được nhé.' }
+      ];
+
+      const RARE_MSG = '99 ngày rồi đó. Cảm ơn em đã ở bên anh, mỗi chủ nhật và cả những ngày còn lại.';
+      /* ====== HẾT PHẦN SỬA ====== */
+
+      const $ = id => document.getElementById(id);
+      const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      /* =================================================================
+         MEDIA: two modes
+         - locked: media/salt.json exists -> ask password, decrypt media/*.bin in the browser
+         - open:   no media/ folder (testing on the laptop) -> read images/ and videos/ directly
+         A "ref" is either a plain URL ("images/hen-05.jpg") or "enc:<id>:<mime>".
+         ================================================================= */
+      let KEY = null, MAN = null;
+      const blobCache = {};
+      const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+      const deriveKey = async (pw, salt, iter) => {
+        const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      };
+      const decrypt = async (key, buf) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12));
+      const blobUrl = (id, type) => blobCache[id] || (blobCache[id] = fetch(`media/${id}.bin`)
+        .then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+        .then(buf => decrypt(KEY, buf))
+        .then(plain => URL.createObjectURL(new Blob([plain], { type }))));
+
+      const IMG_EXT = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+      const VID_EXT = ['mp4', 'mov', 'webm', 'MP4', 'MOV'];
+      const MAX_PER_DATE = 15;
+      const baseOf = name => name.replace(/\.[^.]+$/, '').toLowerCase();
+
+      /* ref for a single named file, e.g. ('img','photocard.jpg') */
+      const refNamed = async (kind, name) => {
+        if (MAN) { const f = MAN.files[`${kind}:${baseOf(name)}`]; return f ? `enc:${f.id}:${f.type}` : null; }
+        return `${kind === 'img' ? 'images' : 'videos'}/${name}`;
+      };
+
+      /* all refs for one date, ordered: hen-05, hen-05-1, hen-05-2 … */
+      const hasImg = url => new Promise(res => { const i = new Image(); i.onload = () => res(true); i.onerror = () => res(false); i.src = url; });
+      const hasVid = url => new Promise(res => {
+        const probe = () => {
+          const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true;
+          const t = setTimeout(() => res(false), 5000);
+          v.onloadedmetadata = () => { clearTimeout(t); res(true); }; v.onerror = () => { clearTimeout(t); res(false); };
+          v.src = url;
+        };
+        if (location.protocol === 'file:') return probe();
+        fetch(url, { method: 'HEAD' }).then(r => res(r.ok)).catch(probe);
+      });
+      const findOne = async (dir, base, exts, test) => {
+        const hits = await Promise.all(exts.map(e => test(`${dir}/${base}.${e}`).then(ok => ok ? `${dir}/${base}.${e}` : null)));
+        return hits.find(Boolean) || null;
+      };
+      const refsForDate = async (kind, no) => {
+        if (MAN) {
+          return Object.keys(MAN.files)
+            .map(k => { const m = k.match(new RegExp(`^${kind}:hen-${no}(?:-(\\d+))?$`)); return m ? { k, n: +(m[1] || 0) } : null; })
+            .filter(Boolean).sort((a, b) => a.n - b.n)
+            .map(({ k }) => `enc:${MAN.files[k].id}:${MAN.files[k].type}`);
+        }
+        const [dir, exts, test] = kind === 'img' ? ['images', IMG_EXT, hasImg] : ['videos', VID_EXT, hasVid];
+        const out = []; let miss = 0;
+        for (let k = 0; k <= MAX_PER_DATE && miss < 3; k++) {
+          const f = await findOne(dir, `hen-${no}${k ? '-' + k : ''}`, exts, test);
+          if (f) { out.push(f); miss = 0; } else miss++;
+        }
+        return out;
+      };
+      const label = ref => ref.startsWith('enc:') ? 'đã mã hóa ✓' : ref.split('/').pop();
+
+      /* markup: src for plain refs, data-enc for encrypted refs (filled in later) */
+      const srcAttr = ref => ref.startsWith('enc:') ? `data-enc="${esc(ref)}"` : `src="${esc(ref)}"`;
+      const photo = (ref, alt, shot) => ref
+        ? `<figure class="ph free${shot ? ' shot' : ''}"><img ${srcAttr(ref)} alt="${esc(alt || '')}" loading="lazy">${shot ? '<span class="zhint">chạm để phóng to</span>' : ''}</figure>`
+        : `<figure class="ph free empty"><div class="miss">Chưa có ảnh</div></figure>`;
+      const video = ref => `<figure class="ph" tabindex="0"><video ${srcAttr(ref)} muted loop playsinline preload="metadata"></video><span class="play">▶ VIDEO</span></figure>`;
+      const media = (imgs, vids, alt, shot) => {
+        const items = [...imgs.map(r => photo(r, alt, shot)), ...vids.map(video)];
+        if (items.length < 2) return items.join('');
+        return `<div class="car"><div class="car-track">${items.join('')}</div>
+      <div class="car-ui"><button class="cprev" aria-label="Ảnh trước">‹</button><span class="ccount">1 / ${items.length}</span><button class="cnext" aria-label="Ảnh sau">›</button></div></div>`;
+      };
+
+      /* decrypt encrypted media when it comes near the screen */
+      const fillEnc = el => {
+        if (!el.dataset.enc || el.getAttribute('src')) return Promise.resolve();
+        const [, id, type] = el.dataset.enc.split(':');
+        return blobUrl(id, type).then(u => { el.src = u; }).catch(() => { el.dispatchEvent(new Event('error')); });
+      };
+      const near = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        near.unobserve(e.target);
+        if (e.target.classList.contains('car-track')) e.target.querySelectorAll('[data-enc]').forEach(fillEnc); else fillEnc(e.target);
+      }), { rootMargin: '900px 0px' });
+
+      /* ---- wire photos / videos / carousels inside a root ---- */
+      const seenV = new IntersectionObserver(es => es.forEach(e => {
+        const v = e.target.querySelector('video'); if (!v) return;
+        if (e.isIntersecting) v.play().catch(() => { }); else v.pause();
+      }), { threshold: .5 });
+      const wire = root => {
+        root.querySelectorAll('[data-enc]').forEach(el => near.observe(el));
+        root.querySelectorAll('.car-track').forEach(t => near.observe(t));
+        root.querySelectorAll('.ph').forEach(f => {
+          if (f.dataset.wired) return; f.dataset.wired = 1;
+          const img = f.querySelector('img'), vid = f.querySelector('video');
+          if (img) {
+            const fail = () => { img.remove(); f.classList.add('empty'); f.insertAdjacentHTML('afterbegin', '<div class="miss">Chưa có ảnh</div>'); };
+            if (img.getAttribute('src') && img.complete && img.naturalWidth === 0) fail(); else img.addEventListener('error', fail);
+          }
+          if (!vid) return;
+          f.classList.add('isvid');
+          if (!f.closest('.car')) {
+            f.style.aspectRatio = '4/3';
+            vid.addEventListener('loadedmetadata', () => { if (vid.videoWidth) f.style.aspectRatio = vid.videoWidth + '/' + vid.videoHeight; });
+          }
+          vid.addEventListener('error', () => { vid.remove(); f.insertAdjacentHTML('afterbegin', '<div class="miss">Chưa có video</div>'); });
+          seenV.observe(f);
+          f.insertAdjacentHTML('beforeend', '<span class="tap">chạm để bật tiếng</span>');
+          const toggle = () => {
+            const v = f.querySelector('video'); if (!v) return;
+            v.muted = !v.muted; v.play().catch(() => { });
+            const t = f.querySelector('.tap'); if (t) t.textContent = v.muted ? 'chạm để bật tiếng' : 'chạm để tắt tiếng';
+          };
+          f.addEventListener('click', toggle);
+          f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        });
+        root.querySelectorAll('.car').forEach(c => {
+          if (c.dataset.wired) return; c.dataset.wired = 1;
+          const tr = c.querySelector('.car-track'), n = tr.children.length, out = c.querySelector('.ccount');
+          const at = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+          tr.addEventListener('scroll', () => { out.textContent = `${Math.min(n, at() + 1)} / ${n}`; }, { passive: true });
+          const go = d => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, at() + d)) * (tr.clientWidth + 8), behavior: 'smooth' });
+          c.querySelector('.cprev').addEventListener('click', () => go(-1));
+          c.querySelector('.cnext').addEventListener('click', () => go(1));
+        });
+      };
+
+      /* ================= static parts (no photos needed) ================= */
+      $('setlist').innerHTML = tracks.map(x => `<div class="tr"><span class="no">${x.no}</span><div>
+      <div class="tt">${x.t}${x.tag ? `<span class="tag">${x.tag}</span>` : ''}<span class="vcr" hidden>VCR</span></div>
+      <div class="ds">${x.d}</div><div class="slot" data-no="${x.no}"></div></div></div>`).join('');
+      $('stub').addEventListener('click', () => $('ticket').classList.add('torn'));
+      const ls = $('ls');
+      const lsToggle = () => { const on = ls.classList.toggle('on'); $('setlistWrap').classList.toggle('glow', on); $('lsText').textContent = on ? 'Lightstick đang sáng' : 'Chạm lightstick để bật'; };
+      ls.addEventListener('click', lsToggle);
+      ls.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lsToggle(); } });
+
+      const chatIn = $('chatIn'), feed = $('feed');
+      const send = () => {
+        const v = chatIn.value.trim(); if (!v) return;
+        const d = document.createElement('div'); d.className = 'b me'; d.textContent = v; feed.appendChild(d); chatIn.value = '';
+        setTimeout(() => {
+          const q = document.createElement('div'); q.className = 'b';
+          q.innerHTML = '<span class="tg">QUINN</span>'; q.appendChild(document.createTextNode('Anh yêu em nhiều nhiều nhiều ❤'));
+          feed.appendChild(q); q.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }, 800);
+      };
+      $('chatSend').addEventListener('click', send);
+      chatIn.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+      $('ebtn').addEventListener('click', () => $('encore').classList.add('off'));
+
+      /* random photocard */
+      let pool = [], rareRef = null, pulls = 0, last = -1, gotRare = false;
+      const card = $('card'), front = $('pcFront'), back = $('pcBack'), count = $('pcCount');
+      const face = (ref, name, sub) => {
+        front.innerHTML = `${ref ? `<img ${srcAttr(ref)} alt="">` : ''}<div class="lbl"><div class="an" style="font-size:22px">${name}</div><div style="font-size:11px">${sub}</div></div>`;
+        const im = front.querySelector('img'); if (im) { im.addEventListener('error', () => im.remove()); fillEnc(im); }
+      };
+      const deal = () => {
+        pulls++;
+        const rare = pulls === 5 || (pulls > 2 && Math.random() < .12);
+        card.classList.remove('flip', 'deal'); void card.offsetWidth; card.classList.add('deal');
+        setTimeout(() => {
+          card.classList.toggle('rare', rare);
+          if (rare) {
+            gotRare = true;
+            face(rareRef, 'LLEO', '★ ULTRA RARE · No. 001 / 001');
+            back.innerHTML = `<div class="an" style="font-size:24px">TO. MY STAY</div><div class="hd" style="font-size:18px;line-height:1.45">${RARE_MSG}</div><div class="an r" style="font-size:18px;text-align:right">— QUINN</div>`;
+            count.textContent = `Lần bốc thứ ${pulls} · TRÚNG HÀNG HIẾM! Chạm vào thẻ để lật`;
+          } else if (!pool.length) {
+            front.innerHTML = '<div class="pc-q an">?</div>';
+            back.innerHTML = '<div class="an" style="font-size:22px">ĐANG TẢI</div><div class="hd" style="font-size:17px">Ảnh các buổi hẹn đang tải, em bốc lại nhé.</div><div></div>';
+            count.textContent = 'Đang tải ảnh…';
+          } else {
+            let i; do { i = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && i === last);
+            last = i; const x = pool[i];
+            face(x.ref, x.t, 'Track ' + x.no + ' · No. ' + String(pulls).padStart(3, '0'));
+            back.innerHTML = `<div class="an" style="font-size:22px">TRACK ${x.no}</div><div class="hd" style="font-size:17px;line-height:1.45">${x.d}</div><div class="an r" style="font-size:18px;text-align:right">QUINN ♥ LLEO</div>`;
+            count.textContent = `Đã bốc ${pulls} lần` + (gotRare ? ' · đã có hàng hiếm' : ' · chưa trúng hàng hiếm');
+          }
+        }, 220);
+      };
+      $('pull').addEventListener('click', deal);
+      card.addEventListener('click', () => { if (pulls) card.classList.toggle('flip'); else deal(); });
+
+      /* lightbox */
+      const lb = $('lb'), lbImg = lb.querySelector('img');
+      document.addEventListener('click', e => {
+        const img = e.target.closest('.ph img');
+        if (!img || !img.getAttribute('src') || img.closest('.card') || img.closest('.intro')) return;
+        lbImg.src = img.src; lb.hidden = false;
+      });
+      lb.addEventListener('click', () => { lb.hidden = true; lbImg.removeAttribute('src'); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
+
+      /* counters & tapes */
+      const days = s => Math.floor((Date.now() - new Date(s + 'T00:00:00+07:00')) / 864e5);
+      const fill = (cls, v) => document.querySelectorAll(cls).forEach(el => el.textContent = v);
+      fill('.k-known', days(START_KNOWN));
+      fill('.k-love', days(START_LOVE));
+      fill('.k-dates', tracks.filter(x => x.no !== '00').length);
+      fill('.tape-a', 'STAY · 99 DAYS · QUINN ♥ LLEO · '.repeat(8));
+      fill('.tape-b', 'DO NOT CROSS · LLEO IS MINE · '.repeat(8));
+
+      /* ================= parts with photos: built after unlock ================= */
+      const boot = async () => {
+        const cover = $('coverImg'), coverRef = await refNamed('img', 'anh-chinh.jpg');
+        if (coverRef) { if (coverRef.startsWith('enc:')) cover.dataset.enc = coverRef; else cover.src = coverRef; }
+        rareRef = await refNamed('img', 'photocard.jpg');
+
+        /* wrapped */
+        const nums = wrapped.map(w => parseInt(String(w.n).replace(/\D/g, ''), 10) || 0), maxN = Math.max(1, ...nums);
+        const proofRefs = await Promise.all(wrapped.map(w => w.img ? refNamed('img', w.img) : null));
+        $('wrapped').innerHTML = wrapped.map((w, i) => `
+      <div class="wr-row">
+        <div class="wr-top">
+          <div><div class="wr-n">${w.n || '—'}${w.n && w.unit ? `<small>${w.unit}</small>` : ''}</div><div class="wr-l">${w.l}</div></div>
+          ${w.img ? `<button class="proof" aria-expanded="false" aria-controls="pf${i}">Xem bằng chứng</button>` : ''}
+        </div>
+        <div class="meter"><i data-w="${nums[i] ? Math.round(nums[i] / maxN * 100) : 0}"></i></div>
+        ${w.img ? `<div class="proof-box" id="pf${i}"><div>${photo(proofRefs[i], 'Bằng chứng: ' + w.l)}<div style="text-align:center"><span class="stamp">ĐÃ XÁC MINH ✓</span></div></div></div>` : ''}
+      </div>`).join('');
+        document.querySelectorAll('.proof').forEach(b => b.addEventListener('click', () => {
+          const open = b.getAttribute('aria-expanded') !== 'true';
+          b.setAttribute('aria-expanded', open);
+          b.textContent = open ? 'Thu gọn' : 'Xem bằng chứng';
+          const box = $(b.getAttribute('aria-controls')); box.classList.toggle('open', open);
+          box.querySelectorAll('[data-enc]').forEach(fillEnc);
+        }));
+
+        /* chat */
+        const chatRefs = await Promise.all(chat.map(m => m.img ? refNamed('img', m.img) : null));
+        feed.innerHTML = chat.map((m, i) => `${m.day ? `<div class="day">${m.day}</div>` : ''}<div class="b${m.from === 'l' ? ' me' : ''}${m.shot ? ' wide' : ''}">${m.tag ? `<span class="tg">${m.tag}</span>` : ''}${m.img ? photo(chatRefs[i], m.tag, m.shot) : ''}${m.text}</div>`).join('');
+        wire(document);
+
+        /* dates */
+        await Promise.all(tracks.map(async x => {
+          const [imgs, vids] = await Promise.all([refsForDate('img', x.no), refsForDate('vid', x.no)]);
+          x.imgs = imgs; x.vids = vids;
+          const slot = document.querySelector(`.slot[data-no="${x.no}"]`);
+          slot.innerHTML = media(imgs, vids, x.t, x.shot); wire(slot);
+          if (vids.length) slot.closest('.tr').querySelector('.vcr').hidden = false;
+        }));
+        const g = $('gallery');
+        g.innerHTML = tracks.filter(x => x.no !== '00').map(x => {
+          const cap = `<div class="cap"><b>${x.t}</b>Teaser ${x.no}</div>`;
+          return [...x.imgs.map(r => photo(r, x.t)), ...x.vids.map(video)].map(f => f.replace('</figure>', cap + '</figure>')).join('');
+        }).join('') || '<p class="mt" style="column-span:all">Chưa có ảnh nào.</p>';
+        wire(g);
+        pool = tracks.filter(x => x.no !== '00').flatMap(x => x.imgs.map(ref => ({ ...x, ref })));
+
+        $('checkMode').textContent = MAN ? 'Chế độ: ĐÃ KHÓA (ảnh và video được giải mã từ thư mục media/)' : 'Chế độ: MỞ (đọc thẳng từ images/ và videos/, chỉ nên dùng để thử trên laptop)';
+        $('checkList').innerHTML = tracks.map(x => `<tr><td>${x.no}</td><td>${x.imgs.length ? x.imgs.length + ' ảnh<br><span class="mt">' + x.imgs.map(label).join('<br>') + '</span>' : '<span class="r">không thấy</span>'}</td><td>${x.vids.length ? x.vids.length + ' video' : '—'}</td></tr>`).join('');
+        $('checkSum').textContent = `Tổng: ${tracks.reduce((a, x) => a + x.imgs.length, 0)} ảnh, ${tracks.reduce((a, x) => a + x.vids.length, 0)} video`;
+      };
+
+      /* ================= routing + collecting the versions ================= */
+      const VERS = ['concert', 'comeback', 'chat'];
+      const NAMES = { concert: 'VER. CONCERT', comeback: 'VER. COMEBACK', chat: 'VER. CHAT' };
+      let seen = new Set();
+      try { seen = new Set(JSON.parse(localStorage.getItem('99days-seen') || '[]').filter(v => VERS.includes(v))); } catch (e) { }
+      const save = () => { try { localStorage.setItem('99days-seen', JSON.stringify([...seen])); } catch (e) { } };
+      const refresh = cur => {
+        const n = seen.size, all = n === VERS.length;
+        $('progress').textContent = `${n} / 3 đã xem`;
+        document.querySelectorAll('.ver').forEach(a => a.classList.toggle('done', seen.has(a.dataset.ver)));
+        document.querySelectorAll('.nav a').forEach(a => { a.classList.toggle('cur', a.dataset.v === cur); a.classList.toggle('done', seen.has(a.dataset.v)); });
+        $('bonusTile').classList.toggle('open', all);
+        $('bonusSub').textContent = all ? 'Đã mở khóa · chạm để nghe' : `Xem đủ 3 phiên bản để mở khóa · ${n}/3`;
+        $('bonusIcon').textContent = all ? '→' : '🔒';
+        $('bonusLocked').hidden = all; $('bonusOpen').hidden = !all;
+        $('lockText').textContent = `Em đã xem ${n}/3 phiên bản. Còn thiếu:`;
+        $('missing').innerHTML = VERS.filter(v => !seen.has(v)).map(v => `<a href="#${v}" class="an" style="font-size:18px">${NAMES[v]} →</a>`).join('');
+        document.querySelectorAll('.view .next').forEach(a => {
+          const here = a.closest('.view').dataset.view;
+          const nx = VERS.find(v => v !== here && !seen.has(v));
+          a.setAttribute('href', nx ? '#' + nx : '#bonus');
+          a.querySelector('.next-t').textContent = nx ? NAMES[nx] : 'BONUS TRACK';
+        });
+      };
+      const route = () => {
+        let v = location.hash.slice(1);
+        if (![...VERS, 'bonus', 'home', 'kiem-tra'].includes(v)) v = 'home';
+        document.querySelectorAll('.view').forEach(s => s.hidden = s.dataset.view !== v);
+        document.querySelectorAll('video').forEach(x => x.pause());
+        if (VERS.includes(v)) { seen.add(v); save(); }
+        refresh(v);
+        window.scrollTo(0, 0);
+        if (v === 'chat') setTimeout(() => document.querySelectorAll('.meter i').forEach(i => i.style.width = (i.dataset.w || 0) + '%'), 200);
+      };
+      window.addEventListener('hashchange', route);
+      route();
+
+      /* ================= opening: password (if locked) -> seal ================= */
+      const intro = $('intro');
+      const showSeal = () => { $('gate').hidden = true; $('boxwrap').hidden = false; };
+      $('ibox').addEventListener('click', () => {
+        intro.classList.add('open');
+        setTimeout(() => { intro.classList.add('gone'); document.body.classList.remove('locked'); }, 1300);
+      }, { once: true });
+
+      const start = async () => {
+        let saltInfo = null;
+        if (location.protocol !== 'file:') {
+          try { const r = await fetch('media/salt.json', { cache: 'no-store' }); if (r.ok) saltInfo = await r.json(); } catch (e) { }
+        }
+        if (!saltInfo) { showSeal(); boot(); return; }
+        const gate = $('gate'), pw = $('pw'), err = $('pwErr'), btn = $('pwBtn');
+        gate.hidden = false; setTimeout(() => pw.focus(), 50);
+        let manBuf = null;
+        gate.addEventListener('submit', async e => {
+          e.preventDefault();
+          if (!pw.value) { err.textContent = 'Em nhập mật khẩu trước nhé.'; return; }
+          btn.disabled = true; btn.textContent = 'ĐANG MỞ…'; err.textContent = '';
+          try {
+            if (!manBuf) { const r = await fetch('media/manifest.bin', { cache: 'no-store' }); if (!r.ok) throw new Error('nofile'); manBuf = await r.arrayBuffer(); }
+            const key = await deriveKey(pw.value, b64(saltInfo.salt), saltInfo.iter);
+            const plain = await decrypt(key, manBuf);
+            KEY = key; MAN = JSON.parse(new TextDecoder().decode(plain));
+            pw.value = '';
+            showSeal(); boot();
+          } catch (x) {
+            err.textContent = x && x.message === 'nofile' ? 'Không tải được album, em thử lại sau nhé.' : 'Sai mật khẩu rồi, em thử lại nhé.';
+            btn.disabled = false; btn.textContent = 'MỞ KHÓA';
+          }
+        });
+        pw.addEventListener('input', () => { err.textContent = ''; });
+      };
+      start();
+
+      /* light / dark */
+      const root = document.documentElement;
+      $('toggle').addEventListener('click', () => {
+        const light = root.dataset.mode ? root.dataset.mode === 'light' : matchMedia('(prefers-color-scheme: light)').matches;
+        root.dataset.mode = light ? 'dark' : 'light';
+      });
+
+    }
+  </script>
+</body>
+
+</html>
